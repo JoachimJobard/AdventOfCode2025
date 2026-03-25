@@ -1,9 +1,9 @@
 import numpy as np
 
 
-def main(warehouse: list[str]) -> int:
-    warehouse_string = np.array([list(line) for line in warehouse], dtype="U1")
-    warehouse = np.zeros_like(warehouse_string, dtype=int)
+def main(array_raw: list[str]) -> int:
+    warehouse_string = np.array([list(line) for line in array_raw], dtype="U1")
+    warehouse: np.ndarray = np.zeros_like(warehouse_string, dtype=int)
     warehouse[warehouse_string == "@"] = 1
     total_sum = 0
     padded_warehouse = np.pad(warehouse, pad_width=1, mode="constant", constant_values=0) #pad with zeros 
@@ -12,7 +12,6 @@ def main(warehouse: list[str]) -> int:
     while removed_rolls > 0: 
         removed_rolls = remove_paper_rolls(padded_warehouse)
         total_sum += removed_rolls
-    print(padded_warehouse)
     return total_sum
 
 def neighbours(array_padded:np.ndarray, i: int, j: int)-> np.ndarray:
